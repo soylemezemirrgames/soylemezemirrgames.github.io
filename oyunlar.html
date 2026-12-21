@@ -18,16 +18,16 @@
   .intro h1 span { display: block; font-size: 0.42em; color: #86868b; font-weight: 600; letter-spacing: 0; margin-top: 10px; }
 
   /* kaydırmalı sahne */
-  .scene { position: relative; height: 560vh; }
+  .scene { position: relative; height: 640vh; }
   .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1120px; margin: 0 auto; padding: 52px max(5vw, 16px) 0; }
   .glow { position: absolute; left: 62%; top: 52%; width: 70vmin; height: 70vmin; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(232, 181, 74, 0.22) 0%, rgba(13, 31, 60, 0.35) 45%, transparent 70%); pointer-events: none; }
 
-  .caps { position: relative; height: 17em; }
+  .caps { position: relative; z-index: 5; height: 19em; }
   .cap { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(18px); transition: opacity 0.45s, transform 0.45s; }
   .cap.on { opacity: 1; transform: none; }
   .cap h2 { font-size: clamp(34px, 4.6vw, 56px); color: #f5f5f7; }
   .cap p { color: #a1a1a6; font-size: clamp(18px, 2vw, 22px); line-height: 1.6; margin: 18px 0 0; max-width: 22em; font-weight: 500; letter-spacing: 0; }
-  .dots { display: flex; gap: 8px; margin-top: 28px; }
+  .dots { display: flex; gap: 8px; position: absolute; left: 0; bottom: 0; }
   .dots i { width: 8px; height: 8px; border-radius: 50%; background: #424245; transition: background 0.3s, width 0.3s; }
   .dots i.on { background: var(--gold); width: 22px; border-radius: 4px; }
 
@@ -67,7 +67,7 @@
   @media (max-width: 820px) {
     .stage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; padding-bottom: 20px; }
     .holder { grid-row: 1; }
-    .caps { grid-row: 2; height: 11em; text-align: center; }
+    .caps { grid-row: 2; height: 12em; text-align: center; }
     .cap p { margin-inline: auto; font-size: 17px; margin-top: 10px; }
     .cap h2 { font-size: 32px; }
     .dots { justify-content: center; margin-top: 0; position: absolute; bottom: 0; left: 0; right: 0; }
@@ -107,12 +107,13 @@
     <div class="stage">
       <div class="caps">
         <div class="cap on"><h2>Kelimelerle dolu bir yolculuk.</h2><p>İstanbul'dan Kahire'ye, emojilerden atasözlerine. Aşağı kaydır, oyunu birlikte açalım.</p></div>
-        <div class="cap"><h2>Sekiz mod, tek oyun.</h2><p>Her mod ayrı bir kafa yorma biçimi. Canın ne çekiyorsa ondan başla, haritada ilerledikçe yenileri açılsın.</p></div>
+        <div class="cap"><h2>Dokuz mod, tek oyun.</h2><p>1.500'ü aşkın bölüm, her mod ayrı bir kafa yorma biçimi. Canın ne çekiyorsa ondan başla, haritada ilerledikçe yenileri açılsın.</p></div>
         <div class="cap"><h2>Emoji Şarkı</h2><p>Emojilere bak, şarkıyı bul. Pop'tan Türkçe rap'e, her bölümde bildiğin bir nakarat saklı.</p></div>
         <div class="cap"><h2>Kelime Türetme</h2><p>Parmağını harf çarkında gezdir, ızgaradaki kelimeleri tamamla. Izgarada olmayan kelimeler de bonus puan getirir.</p></div>
         <div class="cap"><h2>Şehirler</h2><p>Türkiye'den ve dünyadan 26 şehir, her birinde dört durak. Kelimeleri buldukça şehir şehir gez.</p></div>
+        <div class="cap"><h2>İngilizce</h2><p>Kısa bir seviye testiyle A1'den B2'ye yerini bul. 1.500'ü aşkın kelimeyi bulmacayla, eşleştirmeyle ve günün kelimesiyle öğren.</p></div>
         <div class="cap"><h2>Her gün yeni bir bulmaca</h2><p>Günün bulmacasını çöz, serini koru, sonucunu tek dokunuşla arkadaşına gönder.</p></div>
-        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="holder">
         <div class="glow"></div>
@@ -123,6 +124,7 @@
             <img class="shot" src="img/ekran-emoji.jpg" alt="Emoji Şarkı bölümü" width="540" height="1169" loading="lazy">
             <img class="shot" src="img/ekran-turetme.jpg" alt="Kelime Türetme harf çarkı" width="540" height="1169" loading="lazy">
             <img class="shot" src="img/ekran-sehir-oyun.jpg" alt="Şehirler modunda bir bölüm" width="540" height="1169" loading="lazy">
+            <img class="shot" src="img/ekran-ingilizce.jpg" alt="İngilizce sekmesi: seviyeler ve günün kelimesi" width="540" height="1169" loading="lazy">
             <img class="shot" src="img/ekran-gunluk.jpg" alt="Günlük bulmaca" width="540" height="1169" loading="lazy">
             <div class="land" aria-hidden="true"><div><img src="img/zincir-ikon.png" alt=""><span><b>Zincir Kır</b><small>Emoji Bulmaca</small></span></div></div>
           </div>
@@ -136,6 +138,7 @@
       <h2>Bütün modlar</h2>
       <div class="grid">
         <div><h3>Emoji Şarkı</h3><p>Emojilerden şarkının adını bul.</p></div>
+        <div><h3>İngilizce</h3><p>Seviye testiyle başla, A1'den B2'ye kelime öğren: türet, bulmaca çöz, eşleştir.</p></div>
         <div><h3>Kelime Zinciri</h3><p>Birbirine bağlanan kelimelerle zinciri baştan sona tamamla.</p></div>
         <div><h3>Ortak Bağlantı</h3><p>Üç ifadeyi birden tamamlayan tek kelimeyi bul.</p></div>
         <div><h3>Kelime Türetme</h3><p>Harf çarkından kelimeler türet, ızgarayı doldur.</p></div>
@@ -152,7 +155,7 @@
     <h2>Cebindeki kelime molası.</h2>
     <p>Zincir Kır, iPhone ve iPad için ücretsiz. İnternet olmadan da oynanır, hesap gerektirmez.</p>
     <a class="btn" href="https://apps.apple.com/tr/app/zincir-k%C4%B1r-emoji-bulmaca/id6846095991">App Store'da indir</a>
-    <div class="facts"><span><b>8</b>oyun modu</span><span><b>26</b>şehir</span><span><b>Her gün</b>yeni bulmaca</span></div>
+    <div class="facts"><span><b>9</b>oyun modu</span><span><b>1.500+</b>bölüm</span><span><b>1.500+</b>İngilizce kelime</span><span><b>26</b>şehir</span><span><b>Her gün</b>yeni bulmaca</span></div>
   </section>
 </main>
 
@@ -188,8 +191,9 @@
     const t = ease(clamp((p - 0.06) / 0.2));
     phone.style.transform = `rotate(${-90 * (1 - t)}deg) scale(${s0 + (1 - s0) * t})`;
     land.style.opacity = String(1 - clamp((t - 0.3) / 0.45));
-    // adım: 0 yatay, 1..5 ekranlar
-    const k = p < 0.28 ? (t > 0.6 ? 1 : 0) : 1 + Math.min(4, Math.floor(((p - 0.28) / 0.72) * 5));
+    // adım: 0 yatay, 1..n ekranlar
+    const n = shots.length;
+    const k = p < 0.28 ? (t > 0.6 ? 1 : 0) : 1 + Math.min(n - 1, Math.floor(((p - 0.28) / 0.72) * n));
     if (k === last) return;
     last = k;
     shots.forEach((s, i) => s.classList.toggle('on', i === Math.max(0, k - 1)));
