@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Oyunlar · Emir Games</title>
+<meta name="description" content="Zincir Kır: Emoji Bulmaca. Emoji Şarkı, Kelime Zinciri, Kelime Türetme, Ortak Bağlantı, Atasözü, Şehirler, Günlük Bulmaca ve Yasaklı Kelimeler. iPhone ve iPad için ücretsiz.">
+<meta property="og:title" content="Zincir Kır: Emoji Bulmaca">
+<meta property="og:image" content="https://soylemezemirrgames.github.io/img/zincir-ikon.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/zincir-ikon.png">
+<link rel="stylesheet" href="site.css">
+<style>
+  body { background: #000; color: #f5f5f7; }
+  .intro { text-align: center; padding: clamp(64px, 10vw, 128px) max(5vw, 16px) 0; }
+  .intro img { width: 96px; height: 96px; border-radius: 22px; margin: 0 auto 26px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+  .intro h1 { font-size: clamp(52px, 10vw, 112px); }
+  .intro h1 span { display: block; font-size: 0.42em; color: #86868b; font-weight: 600; letter-spacing: -0.02em; margin-top: 10px; }
+
+  /* kaydırmalı sahne */
+  .scene { position: relative; height: 560vh; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; max-width: 1120px; margin: 0 auto; padding: 52px max(5vw, 16px) 0; }
+  .glow { position: absolute; left: 62%; top: 52%; width: 70vmin; height: 70vmin; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(232, 181, 74, 0.22) 0%, rgba(13, 31, 60, 0.35) 45%, transparent 70%); pointer-events: none; }
+
+  .caps { position: relative; height: 15em; }
+  .cap { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(18px); transition: opacity 0.45s, transform 0.45s; }
+  .cap.on { opacity: 1; transform: none; }
+  .cap h2 { font-size: clamp(34px, 4.6vw, 56px); color: #f5f5f7; }
+  .cap p { color: #a1a1a6; font-size: clamp(18px, 2vw, 22px); line-height: 1.4; margin: 16px 0 0; max-width: 22em; font-weight: 500; letter-spacing: -0.015em; }
+  .dots { display: flex; gap: 8px; margin-top: 28px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #424245; transition: background 0.3s, width 0.3s; }
+  .dots i.on { background: var(--gold); width: 22px; border-radius: 4px; }
+
+  .holder { position: relative; display: grid; place-items: center; height: 100%; }
+  .phone { --h: min(74svh, 660px); position: relative; height: var(--h); aspect-ratio: 9 / 19.5; border-radius: calc(var(--h) * 0.085); padding: calc(var(--h) * 0.016); background: linear-gradient(145deg, #5b5b60, #1c1c1e 30%, #2c2c2e 70%, #6e6e73); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 40px 90px rgba(0, 0, 0, 0.7); will-change: transform; transform: rotate(-90deg) scale(0.8); }
+  .phone::before { content: ""; position: absolute; right: -3px; top: 24%; width: 3px; height: 11%; border-radius: 0 2px 2px 0; background: #3a3a3c; }
+  .phone::after { content: ""; position: absolute; left: -3px; top: 20%; width: 3px; height: 7%; border-radius: 2px 0 0 2px; background: #3a3a3c; box-shadow: 0 calc(var(--h) * 0.1) 0 #3a3a3c; }
+  .screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--h) * 0.07); overflow: hidden; background: #0b1830; }
+  .island { position: absolute; z-index: 5; top: 1.6%; left: 50%; width: 31%; height: 3.6%; transform: translateX(-50%); border-radius: 999px; background: #000; }
+  .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s; }
+  .shot.on { opacity: 1; }
+  .land { position: absolute; z-index: 4; left: 50%; top: 50%; width: calc(var(--h) * 0.968); height: calc(var(--h) * 0.968 * 9 / 19.5); transform: translate(-50%, -50%) rotate(90deg); display: grid; align-content: end; padding: 7% 8%; background: #0b1830 url(img/yatay-istanbul.jpg) center / cover; }
+  .land::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(5, 12, 26, 0.85), rgba(5, 12, 26, 0) 65%); }
+  .land div { position: relative; display: flex; align-items: center; gap: 4%; color: #fff; }
+  .land img { width: 15%; border-radius: 22%; }
+  .land b { display: block; font-size: calc(var(--h) * 0.06); letter-spacing: -0.03em; line-height: 1; }
+  .land small { display: block; font-size: calc(var(--h) * 0.026); color: #d9e2f0; margin-top: 0.4em; font-weight: 500; }
+
+  /* sahneden sonrası */
+  .modes { max-width: 980px; margin: 0 auto; }
+  .modes h2 { margin-bottom: clamp(36px, 5vw, 60px); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+  .grid div { padding: 22px 0; border-top: 1px solid #2c2c2e; }
+  .grid h3 { color: #f5f5f7; }
+  .grid p { margin: 8px 0 0; color: #a1a1a6; font-size: 17px; }
+
+  .get { text-align: center; background: linear-gradient(180deg, #000 0%, var(--navy) 100%); }
+  .get img { width: 128px; height: 128px; border-radius: 29px; margin: 0 auto 28px; }
+  .get p { color: #aab8cf; font-size: 21px; margin: 16px auto 32px; max-width: 26em; }
+  .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 40px; margin-top: 44px; color: #d9e2f0; font-size: 15px; }
+  .facts b { display: block; font-size: 28px; color: var(--gold-hi); letter-spacing: -0.02em; }
+
+  footer { background: #000; color: #86868b; }
+  footer .in { border-color: #2c2c2e; }
+  footer a { color: #f5f5f7; }
+
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; padding-bottom: 20px; }
+    .holder { grid-row: 1; }
+    .caps { grid-row: 2; height: 9.5em; text-align: center; }
+    .cap p { margin-inline: auto; font-size: 17px; margin-top: 10px; }
+    .cap h2 { font-size: 32px; }
+    .dots { justify-content: center; margin-top: 0; position: absolute; bottom: 0; left: 0; right: 0; }
+    .phone { --h: min(58svh, 520px); }
+    .glow { left: 50%; top: 40%; }
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  /* hareket azaltıldıysa: sahne düz bir liste olur */
+  .scene.still { height: auto; }
+  .still .stage { position: static; height: auto; grid-template-columns: 1fr; gap: 40px; padding-block: 60px; }
+  .still .phone { transform: none; }
+  .still .land { display: none; }
+  .still .caps { height: auto; }
+  .still .cap { position: static; opacity: 1; transform: none; margin-bottom: 28px; }
+  .still .dots { display: none; }
+</style>
+</head>
+<body>
+
+<header class="bar dark">
+  <nav aria-label="Site">
+    <a class="home" href="./"><img src="img/emir-games-logo.png" alt="" width="26" height="22"><span>Emir Games</span></a>
+    <a class="l" href="./">Biz kimiz</a>
+    <a class="l" href="oyunlar.html" aria-current="page">Oyunlar</a>
+    <a class="l" href="destek.html">Destek</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <img src="img/zincir-ikon.png" alt="Zincir Kır ikonu" width="96" height="96">
+    <h1>Zincir Kır<span>Emoji Bulmaca</span></h1>
+  </section>
+
+  <section class="scene" aria-label="Zincir Kır'ın ekranları">
+    <div class="stage">
+      <div class="caps">
+        <div class="cap on"><h2>Kelimelerle dolu bir yolculuk.</h2><p>İstanbul'dan Kahire'ye, emojilerden atasözlerine. Aşağı kaydır, oyunu birlikte açalım.</p></div>
+        <div class="cap"><h2>Sekiz mod, tek oyun.</h2><p>Her mod ayrı bir kafa yorma biçimi. Canın ne çekiyorsa ondan başla, haritada ilerledikçe yenileri açılsın.</p></div>
+        <div class="cap"><h2>Emoji Şarkı</h2><p>Emojilere bak, şarkıyı bul. Pop'tan Türkçe rap'e, her bölümde bildiğin bir nakarat saklı.</p></div>
+        <div class="cap"><h2>Kelime Türetme</h2><p>Parmağını harf çarkında gezdir, ızgaradaki kelimeleri tamamla. Izgarada olmayan kelimeler de bonus puan getirir.</p></div>
+        <div class="cap"><h2>Şehirler</h2><p>Türkiye'den ve dünyadan 26 şehir, her birinde dört durak. Kelimeleri buldukça şehir şehir gez.</p></div>
+        <div class="cap"><h2>Her gün yeni bir bulmaca</h2><p>Günün bulmacasını çöz, serini koru, sonucunu tek dokunuşla arkadaşına gönder.</p></div>
+        <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="holder">
+        <div class="glow"></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="island"></div>
+            <img class="shot on" src="img/ekran-menu.jpg" alt="Ana menü ve oyun modları" width="540" height="1169">
+            <img class="shot" src="img/ekran-emoji.jpg" alt="Emoji Şarkı bölümü" width="540" height="1169" loading="lazy">
+            <img class="shot" src="img/ekran-turetme.jpg" alt="Kelime Türetme harf çarkı" width="540" height="1169" loading="lazy">
+            <img class="shot" src="img/ekran-sehir-oyun.jpg" alt="Şehirler modunda bir bölüm" width="540" height="1169" loading="lazy">
+            <img class="shot" src="img/ekran-gunluk.jpg" alt="Günlük bulmaca" width="540" height="1169" loading="lazy">
+            <div class="land" aria-hidden="true"><div><img src="img/zincir-ikon.png" alt=""><span><b>Zincir Kır</b><small>Emoji Bulmaca</small></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="modes">
+      <h2>Bütün modlar</h2>
+      <div class="grid">
+        <div><h3>Emoji Şarkı</h3><p>Emojilerden şarkının adını bul.</p></div>
+        <div><h3>Kelime Zinciri</h3><p>Birbirine bağlanan kelimelerle zinciri baştan sona tamamla.</p></div>
+        <div><h3>Ortak Bağlantı</h3><p>Üç ifadeyi birden tamamlayan tek kelimeyi bul.</p></div>
+        <div><h3>Kelime Türetme</h3><p>Harf çarkından kelimeler türet, ızgarayı doldur.</p></div>
+        <div><h3>Atasözü</h3><p>Eksik kelimeleri bularak atasözünü tamamla.</p></div>
+        <div><h3>Şehirler</h3><p>26 şehri kelime kelime gez.</p></div>
+        <div><h3>Günlük Bulmaca</h3><p>Her gün herkese aynı bulmaca, sonucu paylaş.</p></div>
+        <div><h3>Yasaklı Kelimeler</h3><p>Arkadaşlarınla iki takım halinde, tek telefonla parti oyunu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band get">
+    <img src="img/zincir-ikon.png" alt="" width="128" height="128">
+    <h2>Cebindeki kelime molası.</h2>
+    <p>Zincir Kır, iPhone ve iPad için ücretsiz. İnternet olmadan da oynanır, hesap gerektirmez.</p>
+    <a class="btn" href="https://apps.apple.com/tr/app/zincir-k%C4%B1r-emoji-bulmaca/id6846095991">App Store'da indir</a>
+    <div class="facts"><span><b>8</b>oyun modu</span><span><b>26</b>şehir</span><span><b>Her gün</b>yeni bulmaca</span></div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <a href="destek.html">Destek</a>
+    <a href="zincir-bulmaca-oyunu-gizlilik/">Gizlilik politikası</a>
+    <a href="mailto:soylemezemirr@icloud.com">soylemezemirr@icloud.com</a>
+    <span class="c">© 2026 Emir Games</span>
+  </div>
+</footer>
+
+<script>
+{
+  const scene = document.querySelector('.scene');
+  const phone = scene.querySelector('.phone');
+  const land = scene.querySelector('.land');
+  const shots = [...scene.querySelectorAll('.shot')];
+  const caps = [...scene.querySelectorAll('.cap')];
+  const dots = [...scene.querySelectorAll('.dots i')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  let last = -1;
+
+  const render = () => {
+    if (still.matches) return;
+    const total = scene.offsetHeight - innerHeight;
+    const p = clamp(-scene.getBoundingClientRect().top / total);
+    // yan dururken ekrana sığsın
+    const h = phone.offsetHeight;
+    const s0 = Math.min(0.92, (phone.parentElement.clientWidth * 0.94) / h);
+    const t = ease(clamp((p - 0.06) / 0.2));
+    phone.style.transform = `rotate(${-90 * (1 - t)}deg) scale(${s0 + (1 - s0) * t})`;
+    land.style.opacity = String(1 - clamp((t - 0.3) / 0.45));
+    // adım: 0 yatay, 1..5 ekranlar
+    const k = p < 0.28 ? (t > 0.6 ? 1 : 0) : 1 + Math.min(4, Math.floor(((p - 0.28) / 0.72) * 5));
+    if (k === last) return;
+    last = k;
+    shots.forEach((s, i) => s.classList.toggle('on', i === Math.max(0, k - 1)));
+    caps.forEach((c, i) => c.classList.toggle('on', i === k));
+    dots.forEach((d, i) => d.classList.toggle('on', i === k));
+  };
+
+  const setMode = () => {
+    scene.classList.toggle('still', still.matches);
+    phone.style.transform = '';
+    land.style.opacity = '';
+    last = -1;
+    render();
+  };
+
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; render(); });
+  }, { passive: true });
+  addEventListener('resize', render);
+  still.addEventListener('change', setMode);
+  setMode();
+}
+</script>
+</body>
+</html>
