@@ -3,71 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Destek · Emir Games</title>
+<title>Destek | Emir Games</title>
 <meta name="description" content="Zincir Kır: Emoji Bulmaca için destek ve sık sorulan sorular: satın alımları geri yükleme, reklamlar, ilerleme, hata bildirme ve iletişim.">
-<meta name="theme-color" content="#ffffff">
+<meta property="og:image" content="https://soylemezemirrgames.github.io/img/zincir-ikon.png">
+<meta name="theme-color" content="#0a1730">
 <link rel="icon" href="img/zincir-ikon.png">
 <link rel="stylesheet" href="site.css">
 <style>
-  .top { box-sizing: content-box; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px 64px; align-items: end; max-width: 980px; margin: 0 auto; padding: clamp(56px, 9vw, 120px) max(5vw, 16px) clamp(40px, 6vw, 72px); }
-  .top h1 { margin-bottom: 20px; }
-  .mail { background: var(--navy); color: #f5f5f7; border-radius: 28px; padding: 30px; }
-  .mail h2 { font-size: 24px; letter-spacing: 0; margin-bottom: 10px; color: #fff; }
-  .mail p { margin: 0 0 22px; color: #aab8cf; font-size: 16px; }
-  .mail .btn { width: 100%; }
-  .mail small { display: block; margin-top: 14px; color: #8ea0bd; font-size: 14px; overflow-wrap: anywhere; }
-
-  .faq h2 { margin-bottom: clamp(28px, 4vw, 48px); }
-  details { border-top: 1px solid var(--line); }
-  details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 0; font-size: clamp(19px, 2.2vw, 23px); font-weight: 600; letter-spacing: 0; min-height: 44px; }
+  .ust.sabit { position: absolute; }
+  h1 { font-size: clamp(50px, 8vw, 132px); letter-spacing: -0.055em; line-height: 0.95; }
+  h2 { font-size: clamp(40px, 5.6vw, 92px); }
+  .giris { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px 6vw; align-items: end; padding-top: clamp(130px, 17vw, 250px); }
+  .giris p { font-size: clamp(19px, 1.85vw, 30px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.32; }
+  .posta { display: inline-block; font-weight: 800; margin-top: 0.8em; overflow-wrap: anywhere; }
+  .sss { padding-top: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 6vw; }
+  .sss h2, .hata h2 { font-size: clamp(34px, 4vw, 64px); }
+  summary { list-style: none; cursor: pointer; padding: 15px 0; font-size: clamp(21px, 2vw, 32px); font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; flex: none; width: 12px; height: 12px; border-right: 2px solid var(--soft); border-bottom: 2px solid var(--soft); transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.25s; }
-  details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
-  details p { margin: -4px 0 28px; line-height: 1.7; color: var(--soft); max-width: 40em; }
-  details b { color: var(--ink); font-weight: 600; }
-
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
-  .steps div { background: #fff; border-radius: 22px; padding: 26px; }
-  .steps b { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--gold); color: #2a1a00; font-size: 17px; margin-bottom: 16px; }
-  .steps h3 { font-size: 21px; margin-bottom: 8px; }
-  .steps p { margin: 0; color: var(--soft); font-size: 16px; }
-
-  @media (max-width: 760px) {
-    .top { grid-template-columns: 1fr; }
-    .steps { grid-template-columns: 1fr; }
-  }
+  summary:hover, details[open] summary { color: var(--altin-acik); }
+  details p { padding: 2px 0 26px; max-width: 38em; color: #cfd9ec; font-size: 18px; line-height: 1.6; }
+  details b { color: #fff; }
+  .hata { background: var(--sari); color: #000; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 6vw; position: relative; }
+  .hata ol { margin: 0; padding: 0 0 0 1.3em; font-size: clamp(21px, 2vw, 32px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.3; }
+  .hata li + li { margin-top: 0.7em; }
+  .hata span { display: block; font-size: 18px; font-weight: 550; letter-spacing: -0.01em; line-height: 1.5; overflow-wrap: anywhere; }
+  .toplar { position: absolute; right: var(--kenar); top: 0; display: flex; transform: translateY(-100%); }
+  .toplar .top { --d: clamp(52px, 6vw, 92px); --bx: -0.9; --by: -0.4; }
+  .dip { background: var(--sari); color: #000; padding: 0 var(--kenar) max(22px, env(safe-area-inset-bottom)); }
+  @media (max-width: 760px) { .giris, .sss, .hata { grid-template-columns: minmax(0, 1fr); } .sss { padding-bottom: 150px; } }
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <nav aria-label="Site">
-    <a class="home" href="./"><img src="img/emir-games-logo.png" alt="" width="26" height="22"><span>Emir Games</span></a>
-    <a class="l" href="./">Biz kimiz</a>
-    <a class="l" href="oyunlar.html">Oyunlar</a>
-    <a class="l" href="destek.html" aria-current="page">Destek</a>
-  </nav>
+<header class="ust sabit">
+  <a class="ev" href="./">Emir Games</a>
+  <a href="./#zincir">Zincir</a>
+  <a href="./#cember">Çember</a>
+  <a href="destek.html" aria-current="page">Destek</a>
 </header>
 
 <main>
-  <section class="top">
+  <section class="alan giris">
+    <h1>Nasıl yardımcı olalım?</h1>
     <div>
-      <h1>Nasıl yardımcı olalım?</h1>
-      <p class="lead">Sorunun cevabı aşağıda yoksa bize yaz. <b>Her mesajı biz okuyoruz</b>, genelde birkaç gün içinde dönüyoruz.</p>
-    </div>
-    <div class="mail">
-      <h2>Bize yaz</h2>
-      <p>Telefon modelini ve hangi bölümde olduğunu yazarsan daha hızlı çözeriz.</p>
-      <a class="btn" href="mailto:soylemezemirr@icloud.com?subject=Zincir%20K%C4%B1r%20destek">E-posta gönder</a>
-      <small>soylemezemirr@icloud.com</small>
+      <p>Cevabın aşağıda yoksa bize yaz. Telefon modelini ve hangi bölümde olduğunu eklersen daha hızlı çözeriz.</p>
+      <p><a class="posta" href="mailto:soylemezemirr@icloud.com?subject=Zincir%20K%C4%B1r%20destek">soylemezemirr@icloud.com</a></p>
     </div>
   </section>
 
-  <section class="band faq" style="padding-top: 0">
-    <div class="in">
-      <h2>Sık sorulanlar</h2>
-
+  <section class="alan sss">
+    <h2>Sık sorulanlar</h2>
+    <div>
       <details>
         <summary>Satın aldığım şey görünmüyor.</summary>
         <p>Oyunda <b>Ayarlar</b> ya da <b>Mağaza</b> sayfasındaki <b>Satın alımları geri yükle</b>'ye dokun. Reklamsız Oyun aynı Apple hesabıyla giriş yapılan her cihazda geri gelir. Altın ve ipucu paketleri tek seferliktir: ödeme alındıysa oyunu yeniden açtığında hesabına eklenir. Hâlâ görünmüyorsa Apple'dan gelen makbuzla birlikte bize yaz.</p>
@@ -107,28 +92,30 @@
         <summary>Verilerimi silmek istiyorum.</summary>
         <p>Oyundaki <b>Ayarlar › İlerlemeyi sıfırla</b> telefondaki bütün ilerlemeyi siler. Oyunu telefondan kaldırmak da aynı sonucu verir. Bizde senin adına tutulan bir hesap ya da kişisel bilgi yok.</p>
       </details>
+
+      <details>
+        <summary>Çember ne zaman çıkıyor?</summary>
+        <p>Henüz yapım aşamasında, o yüzden tarih vermiyoruz. Hazır olunca bu sitede duyuracağız.</p>
+      </details>
     </div>
   </section>
 
-  <section class="band mist">
-    <div class="in">
-      <h2>Bir hata mı buldun?</h2>
-      <div class="steps">
-        <div><b>1</b><h3>Ekran görüntüsü al</h3><p>Yan tuş ile sesi açma tuşuna birlikte bas.</p></div>
-        <div><b>2</b><h3>Ne olduğunu yaz</h3><p>Hangi modda, hangi bölümde ve neye dokununca olduğunu kısaca anlat.</p></div>
-        <div><b>3</b><h3>Bize gönder</h3><p><a href="mailto:soylemezemirr@icloud.com?subject=Zincir%20K%C4%B1r%20hata">soylemezemirr@icloud.com</a> adresine at, gerisini biz hallederiz.</p></div>
-      </div>
-    </div>
+  <section class="alan hata">
+    <div class="toplar" aria-hidden="true"><span class="top turuncu"></span><span class="top" style="animation-delay: -2s"></span><span class="top pembe" style="animation-delay: -3.4s"></span></div>
+    <h2>Bir hata mı buldun?</h2>
+    <ol>
+      <li>Ekran görüntüsü al <span>Yan tuş ile sesi açma tuşuna birlikte bas.</span></li>
+      <li>Ne olduğunu yaz <span>Hangi modda, hangi bölümde ve neye dokununca olduğunu kısaca anlat.</span></li>
+      <li>Bize gönder <span><a href="mailto:soylemezemirr@icloud.com?subject=Zincir%20K%C4%B1r%20hata">soylemezemirr@icloud.com</a> adresine at, gerisini biz hallederiz.</span></li>
+    </ol>
   </section>
 </main>
 
-<footer>
-  <div class="in">
-    <a href="./">Biz kimiz</a>
-    <a href="oyunlar.html">Oyunlar</a>
-    <a href="zincir-bulmaca-oyunu-gizlilik/">Gizlilik politikası</a>
-    <span class="c">© 2026 Emir Games</span>
-  </div>
+<footer class="dip">
+  <a href="./">Ana sayfa</a>
+  <a href="oyunlar.html">Oyunlar</a>
+  <a href="zincir-bulmaca-oyunu-gizlilik/">Gizlilik politikası</a>
+  <span class="son">© 2026 Emir Games</span>
 </footer>
 
 </body>

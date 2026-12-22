@@ -4,106 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Emir Games</title>
-<meta name="description" content="Emir Games, Türkiye'de kurulmuş bağımsız bir oyun stüdyosu. Türkçe kelime ve bulmaca oyunları yapıyoruz. İlk oyunumuz Zincir Kır: Emoji Bulmaca App Store'da.">
+<meta name="description" content="Emir Games, Türkiye'de kurulmuş bağımsız bir oyun stüdyosu. Zincir Kır App Store'da, arkadaş ortamı oyunu Çember yapım aşamasında.">
 <meta property="og:title" content="Emir Games">
 <meta property="og:description" content="Türkçe düşünen oyunlar yapıyoruz.">
 <meta property="og:image" content="https://soylemezemirrgames.github.io/img/zincir-ikon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0a1730">
 <link rel="icon" href="img/zincir-ikon.png">
 <link rel="stylesheet" href="site.css">
-<style>
-  .hero { box-sizing: content-box; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: center; max-width: 980px; margin: 0 auto; padding: clamp(56px, 9vw, 120px) max(5vw, 16px) clamp(48px, 7vw, 96px); }
-  .hero h1 { margin: 0 0 28px; font-size: clamp(44px, 6.6vw, 80px); }
-  .crest { position: relative; justify-self: center; width: min(100%, 420px); aspect-ratio: 1; display: grid; place-items: center; }
-  .crest::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #fff 0%, var(--mist) 58%, #e8e8ed 100%); }
-  .crest img { position: relative; width: 58%; height: auto; margin-top: -10%; }
-  .crest .app { position: absolute; right: 0; bottom: 0; width: 26%; margin: 0; border-radius: 22%; box-shadow: 0 18px 40px rgba(13, 31, 60, 0.35); }
-
-  .why p { font-size: clamp(22px, 3vw, 34px); line-height: 1.42; font-weight: 600; letter-spacing: 0; color: #a1a1a6; margin: 0 0 1.1em; max-width: 22em; }
-  .why p b { color: var(--ink); font-weight: 600; }
-
-  .aims h2 { margin-bottom: clamp(40px, 6vw, 72px); max-width: 12em; }
-  .aim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px 48px; padding: 34px 0; }
-  .aim + .aim { border-top: 1px solid var(--line); }
-  .aim p { margin: 0; color: var(--soft); font-size: 18px; line-height: 1.7; }
-
-  .first { background: var(--navy); color: #f5f5f7; text-align: center; overflow: hidden; }
-  .first img.icon { width: 120px; height: 120px; border-radius: 27px; margin: 0 auto 28px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 60px rgba(0, 0, 0, 0.5); }
-  .first h2 { color: #fff; }
-  .first p { color: #aab8cf; font-size: 21px; max-width: 30em; margin: 18px auto 32px; }
-  .first .row { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: center; align-items: center; }
-  .first .more { color: var(--gold-hi); }
-
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; text-align: left; }
-    .crest { width: min(78%, 320px); order: -1; }
-    .aim { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="hikaye.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('canli');</script>
+<script type="module" src="hikaye.js"></script>
 </head>
 <body>
 
-<header class="bar">
-  <nav aria-label="Site">
-    <a class="home" href="./"><img src="img/emir-games-logo.png" alt="" width="26" height="22"><span>Emir Games</span></a>
-    <a class="l" href="./" aria-current="page">Biz kimiz</a>
-    <a class="l" href="oyunlar.html">Oyunlar</a>
-    <a class="l" href="destek.html">Destek</a>
-  </nav>
+<header class="ust">
+  <a class="ev" href="./">Emir Games</a>
+  <a href="#zincir">Zincir</a>
+  <a href="#cember">Çember</a>
+  <a href="destek.html">Destek</a>
 </header>
 
+<canvas id="zemin" aria-hidden="true"></canvas>
+<canvas id="zincir3b" aria-hidden="true"></canvas>
+
 <main>
-  <!-- TASLAK METİN: bu sayfadaki yazılar geçici, gerçek "biz kimiz" yazısı gelince değişecek -->
-  <section class="hero">
-    <div>
+  <section class="perde giris" style="--boy: 200"><div class="kare">
+    <div class="yazi alt" data-cue="-1 -1 .45 .75">
       <h1>Türkçe düşünen oyunlar yapıyoruz.</h1>
-      <p class="lead"><b>Emir Games, Türkiye'de kurulmuş bağımsız bir oyun stüdyosu.</b> Telefondaki birkaç dakikalık molayı, insanın kendi diliyle oynadığı küçük bir keyfe çevirmek istiyoruz.</p>
+      <p class="spot">Emir Games, Türkiye'de kurulmuş bağımsız bir oyun stüdyosu.</p>
     </div>
-    <div class="crest" aria-hidden="true">
-      <img src="img/emir-games-logo.png" alt="" width="900" height="748">
-      <img class="app" src="img/zincir-ikon.png" alt="" width="256" height="256">
-    </div>
-  </section>
+  </div></section>
 
-  <section class="band mist why">
-    <div class="in">
-      <p><b>Mağazalar kelime oyunuyla dolu.</b> Ama çoğu başka bir dilde tasarlanıp sonradan Türkçeye çevrilmiş.</p>
-      <p><b>Türkçe çeviriye sığmaz.</b> Ğ'siyle, ı'sıyla, atasözleri ve dilimize dolanan şarkılarıyla kendi oyununu ister.</p>
-      <p><b>O yüzden en baştan Türkçe kuruyoruz.</b> Kelimeleri, ipuçlarını, şarkıları ve şehirleri tek tek seçerek.</p>
+  <section class="perde kelime" style="--boy: 460"><div class="kare">
+    <h2 class="kural" data-cue=".02 .08 .9 .97">Son harf, sıradaki kelimenin ilk harfi.</h2>
+    <p class="gizli">Su, uçak, koltuk, kapı, ışık.</p>
+    <p class="dizi" aria-hidden="true"><span>S</span><span class="ortak">U</span><span>Ç</span><span>A</span><span class="ortak">K</span><span>O</span><span>L</span><span>T</span><span>U</span><span class="ortak">K</span><span>A</span><span>P</span><span class="ortak">I</span><span>Ş</span><span>I</span><span>K</span></p>
+    <div class="ipuclari">
+      <p>Susuzluğumuzu gideren içecek</p>
+      <p>Havada giden taşıt</p>
+      <p>Oturma odasında rahat oturulan mobilya</p>
+      <p>Odaya girip çıkarken açılır</p>
+      <p>Lambadan yayılır, karanlığı kovar</p>
     </div>
-  </section>
+  </div></section>
 
-  <section class="band aims">
-    <div class="in">
-      <h2>Ne yapmak istiyoruz?</h2>
-      <div class="aim"><h3>Her bölüm ücretsiz oynansın.</h3><p>Satın almalar beklemeyi kısaltır, oyunun kendisini satın almaz. Reklamlar her yaşa uygun içerikle sınırlı.</p></div>
-      <div class="aim"><h3>İnternet olmadan da açılsın.</h3><p>Hesap yok, giriş yok. Metroda, uçakta, köyde; oyun telefonundaysa oynanır, ilerlemen de telefonunda durur.</p></div>
-      <div class="aim"><h3>İçerik elden geçsin.</h3><p>Her bölüm yayına çıkmadan önce oynanarak denenir. Yanlış bir kelime ya da eksik bir ipucu görürsen bize yaz, düzeltelim.</p></div>
-      <div class="aim"><h3>Kısa bir moladan fazlası olsun.</h3><p>Her gün yeni bir bulmaca, arkadaşınla paylaşabileceğin bir sonuç ve her seferinde öğrenilecek bir kelime.</p></div>
-    </div>
-  </section>
+  <section class="perde oyun" style="--boy: 760"><i class="capa" id="zincir" style="top: 11%"></i><div class="kare">
+    <div class="telefon"><div class="ekran"><img src="kareler/menu-0.webp" alt="Zincir Kır'ın ana menüsü ve oyun modları" width="600" height="1304"><canvas width="600" height="1304" aria-hidden="true"></canvas></div></div>
+    <div class="yazi yan" data-cue=".07 .10 .235 .26"><h2>İki emoji, bir şarkı.</h2><p>Kar ve güneş. Dilinin ucunda, değil mi? Emoji Şarkı'da her bölüm böyle başlıyor.</p></div>
+    <div class="yazi yan" data-cue=".28 .31 .585 .61"><h2>Beş harften kaç kelime çıkar?</h2><p>Parmağını çarkta gezdir, ızgara dolsun. Izgarada olmayan bir kelime bulursan bonusu senin.</p></div>
+    <div class="yazi yan" data-cue=".63 .66 .795 .82"><h2>Bir de İngilizce var.</h2><p>Kısa bir testle seviyeni bul, A1'den B2'ye 1.500'den fazla kelimeyi oynayarak öğren.</p></div>
+    <div class="yazi yan" data-cue=".84 .87 .95 .985"><h2>Yarın yenisi geliyor.</h2><p>Her gün herkese aynı bulmaca. Çöz, serini koru, sonucunu arkadaşına gönder.</p></div>
+  </div></section>
 
-  <section class="band first">
-    <div class="in">
-      <img class="icon" src="img/zincir-ikon.png" alt="Zincir Kır ikonu" width="120" height="120">
-      <h2>İlk oyunumuz: Zincir Kır</h2>
-      <p>Emojilerden şarkı bul, kelimeleri zincirle, harf çarkını çevir, dünyanın şehirlerini bölüm bölüm keşfet. Şimdi İngilizce de var: seviyeni bul, A1'den B2'ye kelime öğren.</p>
-      <div class="row">
-        <a class="btn" href="https://apps.apple.com/tr/app/zincir-k%C4%B1r-emoji-bulmaca/id6846095991">App Store'da indir</a>
-        <a class="more" href="oyunlar.html">Oyunu yakından gör</a>
-      </div>
+  <section class="perde kir" style="--boy: 380"><div class="kare">
+    <h2 class="dev" data-cue=".12 .2 .42 .47">Dokuz mod, 1.500'den fazla bölüm.</h2>
+    <h2 class="dev" data-cue=".53 .57 .93 .98">Zincir Kır</h2>
+    <div class="indir" data-cue=".58 .64 .93 .98">
+      <p>iPhone ve iPad için ücretsiz. İnternetsiz de oynanır, hesap istemez.</p>
+      <a href="https://apps.apple.com/tr/app/zincir-k%C4%B1r-emoji-bulmaca/id6846095991"><img src="img/appstore-rozet.svg" alt="App Store'dan indirin" width="212" height="56"></a>
     </div>
-  </section>
+  </div></section>
+
+  <section class="perde halka" style="--boy: 380"><div class="kare">
+    <h2 class="dev" data-cue=".04 .1 .24 .29">Elimizde bir halka kaldı.</h2>
+    <h2 class="dev" data-cue=".31 .36 .46 .5">Biraz açtık.</h2>
+    <p class="icinde" data-cue=".56 .62 .76 .82">Çember oldu.</p>
+  </div></section>
+
+  <section class="perde cember" style="--boy: 420"><i class="capa" id="cember" style="top: 9%"></i><div class="kare siyah-yazi">
+    <div class="yazi ust-yazi" data-cue=".06 .13 .43 .48"><h2>Çember</h2><p>Sohbet tıkandıysa telefonları çıkarın, çembere oturun.</p></div>
+    <div class="yazi ust-yazi" data-cue=".5 .56 .95 1.0"><h2>Dört harf yaz, otur.</h2><p>Biri odayı kurar, herkes kodla kendi telefonundan girer. Aynı odada, yüz yüze, iki ila sekiz kişi.</p></div>
+    <div class="sira" aria-hidden="true"><span class="top " style="animation-delay: -0.0s"></span><span class="top turuncu" style="animation-delay: -1.3s"></span><span class="top beyaz" style="animation-delay: -2.6s"></span><span class="top pembe" style="animation-delay: -3.9s"></span><span class="top mor" style="animation-delay: -0.2s"></span><span class="top yesil" style="animation-delay: -1.5s"></span><span class="top turkuaz" style="animation-delay: -2.8s"></span><span class="top siyah" style="animation-delay: -4.1s"></span></div>
+  </div></section>
+
+  <section class="perde modlar" style="--boy: 980"><div class="kare">
+    <article class="yazi ust-yazi" style="--z: var(--mor)" data-adim="0"><h2>Kim En Çok?</h2><p>Hesap gelince kim tuvalete gider? Herkes gizlice oy verir, bir kişi büyür.</p><p class="sonuc" data-q=".55">Selin, gecenin hesap kaçkını.</p></article>
+    <article class="yazi ust-yazi" style="--z: var(--kirmizi)" data-adim="1"><h2>Kırmızı Çizgi</h2><p>Bir arkadaşında neye katlanamazsın? Cevaplar tek tek açılır, kimin yazdığını siz bulursunuz.</p><p class="sonuc" data-q=".55">Kendi cevabın çıkınca belli etme.</p></article>
+    <article class="yazi ust-yazi siyah-yazi" style="--z: var(--fistik)" data-adim="2"><h2>Aynı Kafa</h2><p>Kahvaltının olmazsa olmazı ne? Akla ilk geleni yaz.</p><p class="sonuc" data-q=".55">Aynı şeyi düşünenler yapışır.</p></article>
+    <article class="yazi ust-yazi siyah-yazi" style="--z: var(--pembe)" data-adim="3"><h2>Ne Kadar Tanıyorsun?</h2><p>Sinirlenince ilk ne yapar? Bildikçe topun onunkine yaklaşır.</p><p class="sonuc" data-q=".62">Sevgililer ve kankalar için.</p></article>
+    <article class="yazi ust-yazi" style="--z: var(--visne)" data-adim="4"><h2>Patlak</h2><p>Kahvaltıda yenen bir şey söyle, topu pasla. Ne zaman patlayacağını kimse bilmiyor.</p><p class="sonuc" data-q=".8">Bu sefer Zeynep yandı.</p></article>
+    <article class="yazi ust-yazi siyah-yazi" style="--z: var(--sari)" data-adim="5"><h2>Çember yolda.</h2><p>Çaktırma, Sallama, Tam Orası ve İlk İzlenim'le dokuz oyun olacak. Şu an yapım aşamasında, iPhone ve Android için hazırlanıyor.</p></article>
+  </div></section>
+
+  <section class="perde son" style="--boy: 260"><div class="kare">
+    <div class="yazi son-yazi" data-cue=".45 .6 9 9">
+      <h2>Çeviri değil, en baştan Türkçe.</h2>
+      <p>Kelimeleri, ipuçlarını ve soruları tek tek kendimiz seçiyoruz. Aklına bir şey gelirse yaz, her mesajı okuyoruz.</p>
+      <p class="posta"><a href="mailto:soylemezemirr@icloud.com">soylemezemirr@icloud.com</a></p>
+    </div>
+    <footer class="dip" data-cue=".5 .65 9 9">
+      <a href="oyunlar.html">Oyunlar</a>
+      <a href="destek.html">Destek</a>
+      <a href="zincir-bulmaca-oyunu-gizlilik/">Gizlilik politikası</a>
+      <span class="son">© 2026 Emir Games</span>
+    </footer>
+  </div></section>
 </main>
-
-<footer>
-  <div class="in">
-    <a href="destek.html">Destek</a>
-    <a href="zincir-bulmaca-oyunu-gizlilik/">Gizlilik politikası</a>
-    <a href="mailto:soylemezemirr@icloud.com">soylemezemirr@icloud.com</a>
-    <span class="c">© 2026 Emir Games</span>
-  </div>
-</footer>
 
 </body>
 </html>

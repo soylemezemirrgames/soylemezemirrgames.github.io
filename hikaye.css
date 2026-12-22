@@ -1,0 +1,93 @@
+/* Ana sayfadaki kaydırmalı hikâye. .canli yoksa (hareketi azalt ya da JS kapalı) sayfa düz akar. */
+.kare { position: relative; }
+.siyah-yazi { color: #000; }
+.capa { position: absolute; }
+#zemin, #zincir3b { display: none; }
+.yazi h2 { font-size: clamp(44px, 6.2vw, 108px); }
+.yazi p { font-size: clamp(19px, 1.85vw, 32px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.32; margin-top: 0.9em; max-width: 24em; text-wrap: pretty; }
+.giris h1 { font-size: clamp(50px, 8.2vw, 148px); letter-spacing: -0.055em; line-height: 0.95; max-width: 8.6em; }
+.dev { font-size: clamp(44px, 7.2vw, 128px); letter-spacing: -0.05em; }
+.icinde { font-weight: 800; letter-spacing: -0.05em; color: #000; }
+.kural { font-size: clamp(26px, 3vw, 48px); letter-spacing: -0.035em; }
+.dizi { font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.dizi .ortak { color: var(--altin); }
+.indir a { display: inline-block; border-radius: 9px; }
+.telefon { position: relative; aspect-ratio: 600 / 1304; border-radius: 13.6% / 6.26%; background: #05070c; padding: 1.35%; box-shadow: 0 0 0 1.5px #6f7583, 0 0 0 4px #20242e, 0 40px 70px -20px rgba(0, 0, 0, 0.65); }
+.ekran { position: relative; height: 100%; border-radius: 12.6% / 5.8%; overflow: hidden; background: #0a1730; }
+.ekran img, .ekran canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* düz sürüm */
+html:not(.canli) .kare { padding: clamp(80px, 13vw, 170px) var(--kenar); display: grid; gap: clamp(36px, 6vw, 80px); }
+html:not(.canli) .ekran canvas { display: none; }
+html:not(.canli) .telefon { width: min(300px, 70vw); }
+html:not(.canli) .dizi { font-size: 6.4vw; }
+html:not(.canli) .halka, html:not(.canli) .cember { background: var(--sari); color: #000; }
+html:not(.canli) .modlar .kare { padding: 0; gap: 0; }
+html:not(.canli) .modlar article { background: var(--z); padding: clamp(64px, 9vw, 120px) var(--kenar); }
+html:not(.canli) .icinde { font-size: clamp(46px, 8vw, 140px); }
+html:not(.canli) .ipuclari { display: none; }
+
+.sira { display: flex; flex-wrap: wrap; gap: 10px; }
+.sira .top { --d: clamp(56px, 9vw, 130px); }
+
+/* hareketli sürüm */
+.canli .sira { display: none; }
+.canli #zemin, .canli #zincir3b { display: block; position: fixed; inset: 0; width: 100vw; height: 100lvh; pointer-events: none; }
+.canli main { position: relative; z-index: 1; }
+.canli .perde { position: relative; height: calc(var(--boy) * 1svh); pointer-events: none; }
+.canli .perde + .perde { margin-top: -100svh; }
+.canli .kare { position: sticky; top: 0; height: 100svh; overflow: clip; }
+.canli .kare > * { position: absolute; }
+.canli .acik a { pointer-events: auto; } /* görünmeyen yazılar ekran okuyucu ve klavye için sayfada kalır */
+.canli [data-cue], .canli [data-adim], .canli [data-q], .canli .ipuclari p { will-change: opacity, transform; }
+.canli [data-cue]:not(.alt), .canli [data-adim], .canli .ipuclari p { opacity: 0; }
+.canli .telefon { visibility: hidden; }
+
+.canli .alt { left: var(--kenar); right: var(--kenar); bottom: max(7svh, calc(env(safe-area-inset-bottom) + 24px)); }
+.canli .kural { left: var(--kenar); bottom: 9svh; max-width: 12em; }
+.canli .dizi { left: 0; top: 50%; margin: 0; line-height: 1; font-size: min(21vw, 42svh); transform-origin: 0 50%; will-change: transform; }
+.canli .dizi span { display: inline-block; transition: opacity 0.3s; }
+.canli .ipuclari { right: var(--kenar); bottom: 9svh; width: min(46vw, 22em); height: 3em; }
+.canli .ipuclari p { position: absolute; right: 0; bottom: 0; text-align: right; font-size: clamp(19px, 1.65vw, 26px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+.canli .telefon { height: min(80svh, 860px); right: 15vw; top: 14svh; }
+.canli .yan { left: var(--kenar); top: 50%; width: min(46vw, 760px); }
+.canli .dev { left: var(--kenar); right: var(--kenar); top: 12svh; text-align: center; }
+.canli .indir { left: var(--kenar); right: var(--kenar); bottom: 11svh; text-align: center; font-size: clamp(19px, 1.65vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+.canli .indir a { margin-top: 24px; }
+.canli .icinde { inset: 0; display: grid; place-items: center; font-size: clamp(28px, 5.7svh, 72px); }
+.canli .ust-yazi { left: var(--kenar); top: 50%; width: min(41vw, 720px); }
+.canli .sonuc { font-weight: 800; }
+.canli .son-yazi { left: var(--kenar); top: 50%; width: min(43vw, 720px); }
+.canli .son-yazi h2 { font-size: clamp(40px, 5.4vw, 92px); }
+.posta { font-weight: 800 !important; }
+.canli .dip { left: var(--kenar); right: var(--kenar); bottom: max(22px, env(safe-area-inset-bottom)); }
+
+@media (max-aspect-ratio: 1/1) {
+  .canli .telefon { height: 60svh; right: auto; left: calc(39vw - 60svh * 600 / 1304 / 2); top: 11svh; }
+  .canli .yan { left: var(--kenar); right: var(--kenar); width: auto; top: auto; bottom: max(4svh, env(safe-area-inset-bottom)); height: 21svh; }
+  .canli .yan h2 { font-size: clamp(29px, 8.2vw, 58px); }
+  .canli .yan p { font-size: clamp(16px, 4.3vw, 24px); margin-top: 0.55em; }
+  .canli .ust-yazi { right: var(--kenar); width: auto; top: 11svh; }
+  .canli .ust-yazi h2 { font-size: clamp(42px, 12vw, 92px); }
+  .canli .ust-yazi p { font-size: clamp(18px, 4.8vw, 28px); margin-top: 0.6em; }
+  .canli .kural { bottom: auto; top: 13svh; }
+  .canli .ipuclari { right: auto; left: var(--kenar); width: calc(100% - 2 * var(--kenar)); bottom: 13svh; }
+  .canli .ipuclari p { right: auto; left: 0; text-align: left; font-size: clamp(20px, 5.4vw, 30px); }
+  .canli .icinde { font-size: min(9.2vw, 5.7svh); }
+  .canli .son-yazi { right: var(--kenar); width: auto; top: auto; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 104px); }
+  .canli .son-yazi h2 { font-size: clamp(36px, 10.4vw, 80px); }
+  .canli .son-yazi p { font-size: clamp(17px, 4.5vw, 26px); }
+  .canli .dip { bottom: max(14px, env(safe-area-inset-bottom)); gap: 0 20px; font-size: 15px; }
+}
+
+/* yan çevrilmiş telefon */
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .canli .yazi h2, .canli .son-yazi h2 { font-size: 34px; }
+  .canli .yazi p { font-size: 16px; margin-top: 0.6em; }
+  .giris h1 { font-size: 54px; }
+  .canli .dev { font-size: 34px; top: 60px; }
+  .canli .kural { font-size: 22px; }
+  .canli .ipuclari p { font-size: 17px; }
+  .canli .indir { bottom: 5svh; font-size: 15px; } .canli .indir a { margin-top: 10px; } .canli .indir img { width: 152px; height: 40px; }
+  .canli .telefon { top: 16svh; height: 80svh; }
+}
